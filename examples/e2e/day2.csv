@@ -1,0 +1,5 @@
+employee_id,first_name,last_name,department,title,start_date,end_date
+T9001,Ada,Testcase-Otieno,Lab,Technician,2026-01-05,
+T9002,Ben,Testcase,Office,Clerk,2026-01-05,
+T9003,Cleo,Testcase,Office,Clerk,2026-01-05,2026-02-27
+T9004,Dan,Testcase,Office,Clerk,2026-03-01,

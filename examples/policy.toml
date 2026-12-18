@@ -1,0 +1,35 @@
+# Access policy for an invented office. Every account gets the base groups,
+# plus the groups for its department and, if listed, its job title.
+
+[accounts]
+username = "{first_initial}{last}"
+base_groups = ["staff", "printers"]
+protected_users = ["itadmin", "backup"]   # never changed by staffctl
+privileged_groups = ["sudo", "wheel", "Domain Admins"]
+
+[leavers]
+max_missing = 2          # refuse to disable more people than this who vanish from the HR file
+delete_after_days = 90   # leavers' accounts are deleted 90 days after they're disabled
+archive_dir = "/srv/leavers"
+
+[linux]
+shell = "/bin/bash"
+home_root = "/home"
+
+[active_directory]
+users_ou = "OU=Staff,DC=example,DC=local"
+leavers_ou = "OU=Leavers,DC=example,DC=local"
+groups_ou = "OU=Groups,DC=example,DC=local"
+upn_suffix = "example.co.ke"
+
+[departments]
+Finance = ["finance", "finance-share"]
+Sales = ["sales", "crm-users"]
+Operations = ["operations"]
+IT = ["it", "vpn-users"]
+"Human Resources" = ["hr", "hr-share"]
+
+[titles]
+"Finance Manager" = ["finance-approvers"]
+"Sales Manager" = ["sales-managers"]
+"IT Administrator" = ["sudo"]

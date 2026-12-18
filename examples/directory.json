@@ -1,0 +1,26 @@
+{
+  "kind": "ad",
+  "exported": "2026-12-18T05:30:00Z",
+  "groups": ["staff", "printers", "finance", "finance-share", "finance-approvers", "sales", "crm-users",
+             "operations", "it", "vpn-users", "hr", "hr-share", "sudo", "Domain Admins"],
+  "accounts": [
+    {"username": "itadmin", "employee_id": null, "display_name": "IT Admin", "groups": ["Domain Admins", "staff"], "enabled": true},
+    {"username": "gwanjiru", "employee_id": "E1001", "display_name": "Grace Wanjiru",
+     "groups": ["staff", "printers", "finance", "finance-share", "finance-approvers"], "enabled": true},
+    {"username": "botieno", "employee_id": "E1002", "display_name": "Brian Otieno",
+     "groups": ["staff", "printers", "sales", "crm-users"], "enabled": true},
+    {"username": "fchebet", "employee_id": "E1003", "display_name": "Faith Chebet",
+     "groups": ["staff", "printers", "hr", "hr-share"], "enabled": true},
+    {"username": "kmutua", "employee_id": "E1004", "display_name": "Kevin Mutua",
+     "groups": ["staff", "printers", "it", "vpn-users", "Domain Admins"], "enabled": true},
+    {"username": "lkamau", "employee_id": "E1007", "display_name": "Lucy Kamau",
+     "groups": ["staff", "printers", "operations"], "enabled": true},
+    {"username": "somondi", "employee_id": null, "display_name": "S Omondi (contractor 2019)", "groups": [], "enabled": false},
+    {"username": "ewambui", "employee_id": "E1009", "display_name": "Esther Wambui", "groups": [],
+     "enabled": false, "disabled_on": "2026-09-01"},
+    {"username": "pkariuki", "employee_id": "E1010", "display_name": "Peter Kariuki", "groups": [],
+     "enabled": false, "disabled_on": "2026-05-29"},
+    {"username": "jmwangi", "employee_id": "E0990", "display_name": "James Mwangi",
+     "groups": ["staff", "printers", "sales"], "enabled": true}
+  ]
+}

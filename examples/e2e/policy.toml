@@ -1,0 +1,13 @@
+# Policy for the end-to-end test that CI runs on a real Linux machine.
+[accounts]
+base_groups = ["e2e-staff"]
+privileged_groups = ["sudo", "wheel"]
+
+[leavers]
+max_missing = 1
+delete_after_days = 90
+archive_dir = "/var/tmp/staffctl-e2e-leavers"
+
+[departments]
+Lab = ["e2e-lab"]
+Office = ["e2e-office"]

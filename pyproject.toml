@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "staffctl"
+version = "1.0.0"
+description = "Create, change and remove staff accounts from an HR staff list and an access policy."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Leonard Kiprotich" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+staffctl = "staffctl.cli:main"
+
+[tool.setuptools]
+packages = ["staffctl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

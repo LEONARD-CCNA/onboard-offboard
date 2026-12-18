@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Account changes for 18 Dec 2026</title>
+<style>
+:root{--ink:#1b2430;--muted:#5b6675;--line:#dfe3e8;--band:#f4f6f8;
+--join:#067647;--move:#175cd3;--leave:#b42318;--neutral:#475467;--warn:#9a4a00}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--band)}
+main{max-width:1000px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:32px 0 10px}
+p{margin:0 0 12px}
+.lede{color:var(--muted);margin-bottom:24px}
+.box{border-left:4px solid;padding:12px 16px;margin:0 0 12px;background:#fff}
+.box.blocked{border-color:var(--leave)}.box.warning{border-color:var(--warn)}.box.approval{border-color:var(--move)}
+.box b{display:block;margin-bottom:4px}
+.box ul{margin:0;padding-left:18px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);table-layout:fixed}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-size:12px;font-weight:600;color:var(--muted);background:#fafbfc}
+tr:last-child td{border-bottom:0}
+.kind{display:inline-block;font-size:12px;font-weight:600;color:#fff;border-radius:4px;padding:2px 8px}
+.k-join{background:var(--join)}.k-move{background:var(--move)}.k-leave{background:var(--leave)}.k-neutral{background:var(--neutral)}
+.who{font-weight:600;display:block}
+.id{color:var(--muted);font-size:13px}
+.why{display:block;color:var(--muted);margin-top:2px}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cmd{display:block;margin-top:6px;color:var(--muted);white-space:pre-wrap}
+.ok{color:var(--join);font-weight:600}.fail{color:var(--leave);font-weight:600}.skip{color:var(--muted)}
+ul.notes{padding-left:18px;color:var(--muted)}
+footer{margin-top:32px;color:var(--muted);font-size:13px}
+@media (max-width:700px){
+ main{padding:24px 14px 48px}
+ .changes colgroup,.changes thead{display:none}
+ .changes td{display:block;border:0;padding:4px 12px}
+ .changes tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+}
+</style></head>
+<body><main>
+<h1>Account changes for 18 Dec 2026</h1>
+<p class="lede">2 new starters, 1 returning starter, 2 people changing role, 2 leavers and 1 old account to delete.</p>
+<div class="box approval"><b>Needs approval: these changes grant admin rights</b><ul><li>Peter Kariuki: sudo</li></ul></div>
+<div class="box warning"><b>Check these</b><ul><li>kmutua is in Domain Admins, which the policy doesn&#x27;t give their role (IT Support Technician). Left alone; check who granted it.</li></ul></div>
+<h2>Changes</h2>
+<table class="changes"><colgroup><col style="width:150px"><col style="width:26%"><col></colgroup><thead><tr><th>Change</th><th>Person</th><th>What happens</th></tr></thead><tbody>
+<tr><td><span class="kind k-neutral">Create group</span></td><td>–</td><td>Create group sales-managers<span class="why">Used by the policy</span></td></tr>
+<tr><td><span class="kind k-join">New starter</span></td><td><span class="who">Mercy Akinyi</span><span class="id">E1005 · makinyi</span></td><td>Create makinyi with access to crm-users, printers, sales, sales-managers, staff<span class="why">Started 18 Dec 2026</span></td></tr>
+<tr><td><span class="kind k-join">New starter</span></td><td><span class="who">Samuel Omondi</span><span class="id">E1008 · somondi2</span></td><td>Create somondi2 with access to crm-users, printers, sales, staff<span class="why">Started 14 Dec 2026</span></td></tr>
+<tr><td><span class="kind k-join">Returning starter</span></td><td><span class="who">Peter Kariuki</span><span class="id">E1010 · pkariuki</span></td><td>Re-enable pkariuki with a new temporary password<span class="why">Back from 15 Dec 2026</span></td></tr>
+<tr><td><span class="kind k-neutral">Name change</span></td><td><span class="who">Lucy Njeri</span><span class="id">E1007 · lkamau</span></td><td>Change the name on lkamau (was Lucy Kamau)</td></tr>
+<tr><td><span class="kind k-move">Add access</span></td><td><span class="who">Brian Otieno</span><span class="id">E1002 · botieno</span></td><td>Add botieno to operations<span class="why">Operations, Operations Officer</span></td></tr>
+<tr><td><span class="kind k-move">Add access</span></td><td><span class="who">Peter Kariuki</span><span class="id">E1010 · pkariuki</span></td><td>Add pkariuki to it, printers, staff, sudo, vpn-users<span class="why">IT, IT Administrator</span></td></tr>
+<tr><td><span class="kind k-move">Remove access</span></td><td><span class="who">Brian Otieno</span><span class="id">E1002 · botieno</span></td><td>Remove botieno from crm-users, sales<span class="why">Not part of Operations, Operations Officer</span></td></tr>
+<tr><td><span class="kind k-leave">Leaver</span></td><td><span class="who">Faith Chebet</span><span class="id">E1003 · fchebet</span></td><td>Disable fchebet, replace its password, remove from hr, hr-share, printers, staff, move it to the leavers OU<span class="why">Last day was 17 Dec 2026</span></td></tr>
+<tr><td><span class="kind k-leave">Leaver</span></td><td><span class="who">James Mwangi</span><span class="id">E0990 · jmwangi</span></td><td>Disable jmwangi, replace its password, remove from printers, sales, staff, move it to the leavers OU<span class="why">Not in the staff list</span></td></tr>
+<tr><td><span class="kind k-leave">Delete account</span></td><td><span class="who">Esther Wambui</span><span class="id">E1009 · ewambui</span></td><td>Delete ewambui<span class="why">Disabled 108 days ago (policy keeps leavers 90 days)</span></td></tr>
+</tbody></table>
+<h2>Notes</h2><ul class="notes"><li>Dennis Kiprono (E1006) starts on 05 Jan 2027; the account will be created on that day.</li><li>somondi is taken, so Samuel Omondi gets somondi2.</li></ul>
+<footer>Planned by staffctl 1.0.0. No passwords appear in this report.</footer>
+</main></body></html>

@@ -1,0 +1,11 @@
+employee_id,first_name,last_name,department,title,start_date,end_date,manager_id
+E1001,Grace,Wanjiru,Finance,Finance Manager,2021-03-01,,
+E1002,Brian,Otieno,Operations,Operations Officer,2022-06-13,,E1001
+E1003,Faith,Chebet,Human Resources,HR Officer,2020-01-06,2026-12-17,E1001
+E1004,Kevin,Mutua,IT,IT Support Technician,2023-09-04,,E1010
+E1005,Mercy,Akinyi,Sales,Sales Manager,2026-12-18,,E1001
+E1006,Dennis,Kiprono,Finance,Accountant,2027-01-05,,E1001
+E1007,Lucy,Njeri,Operations,Operations Officer,2019-11-18,,E1001
+E1008,Samuel,Omondi,Sales,Sales Executive,2026-12-14,,E1005
+E1009,Esther,Wambui,Finance,Accountant,2019-02-04,2026-08-31,E1001
+E1010,Peter,Kariuki,IT,IT Administrator,2026-12-15,,E1001
