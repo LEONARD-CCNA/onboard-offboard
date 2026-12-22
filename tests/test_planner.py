@@ -196,3 +196,22 @@ def test_policy_errors():
         parse_policy({"departments": {"IT": "it"}})
     with pytest.raises(PolicyError, match="first and a last"):
         parse_policy({"accounts": {"username": "{first}"}})
+
+
+def test_a_leaver_who_still_manages_people_is_flagged():
+    header = HEADER.strip() + ",manager_id\n"
+    roster = parse_roster(header + "E1,Grace,Wanjiru,Finance,Manager,2020-01-01,2026-12-10,\n"
+                                   "E2,Brian,Otieno,Finance,Accountant,2021-01-01,,e1\n"
+                                   "E3,Faith,Chebet,Finance,Accountant,2021-01-01,2026-11-30,E1\n")
+    plan = make_plan(roster, POLICY, directory(acct("gwanjiru", "E1", "Grace Wanjiru", {"staff", "finance"}),
+                                               acct("botieno", "E2", "Brian Otieno", {"staff", "finance"})), TODAY)
+    [warning] = [w for w in plan.warnings if "manager" in w]
+    assert "Grace Wanjiru (E1)" in warning and "Brian Otieno" in warning and "Faith" not in warning
+
+
+def test_a_deletion_remembers_when_the_account_was_disabled():
+    left = date(2026, 6, 1)
+    plan = make_plan(staff("E1,Grace,Wanjiru,Finance,Accountant,2020-01-01,2026-05-31"), POLICY,
+                     directory(acct("gwanjiru", "E1", "Grace Wanjiru", enabled=False, disabled_on=left)), TODAY)
+    [a] = plan.actions
+    assert (a.kind, a.since) == ("delete", left)

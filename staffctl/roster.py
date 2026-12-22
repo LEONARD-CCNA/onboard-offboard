@@ -119,9 +119,9 @@ def parse_roster(text: str, source: str = "staff list") -> list[Employee]:
             manager_id=row.get("manager_id") or None,
         ))
 
-    ids = {e.employee_id for e in employees}
+    ids = {e.employee_id.upper() for e in employees}  # as everywhere else, "e12" and "E12" are one person
     for e in employees:
-        if e.manager_id and e.manager_id not in ids:
+        if e.manager_id and e.manager_id.upper() not in ids:
             problems.append(f"{e.employee_id}: manager_id {e.manager_id} isn't in the staff list")
     if problems:
         raise RosterError(problems)

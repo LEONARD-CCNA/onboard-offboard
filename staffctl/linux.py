@@ -7,8 +7,8 @@ written to the audit log; passwords never are.
 
 from __future__ import annotations
 
-import glob
 import os
+import re
 import secrets
 import string
 import subprocess
@@ -49,6 +49,21 @@ class Steps:
 
 def archive_path(policy: Policy, username: str, today: date) -> str:
     return os.path.join(policy.archive_dir, f"{username}-{today:%Y%m%d}.tar.gz")
+
+
+def has_archive(policy: Policy, username: str, since: date | None = None) -> bool:
+    """Is there an archive of this person's home, made when their account was disabled or later?
+
+    The name has to match exactly: "jane-doe-20260101.tar.gz" is jane-doe's, not jane's. And an archive from an
+    earlier departure doesn't cover what someone has done since they came back.
+    """
+    name = re.compile(re.escape(username) + r"-(\d{8})\.tar\.gz")
+    try:
+        files = os.listdir(policy.archive_dir)
+    except OSError:
+        return False
+    earliest = f"{since:%Y%m%d}" if since else ""
+    return any(m.group(1) >= earliest for f in files if (m := name.fullmatch(f)))
 
 
 def steps_for(action: Action, policy: Policy, today: date, password: str | None = None) -> Steps:
@@ -96,11 +111,11 @@ def steps_for(action: Action, policy: Policy, today: date, password: str | None 
                  check=lambda: None if os.path.isdir(home) else f"{home} doesn't exist"))
         add(Step(f"make {archive} readable by root only", ["chmod", "600", archive]))
     elif action.kind == "delete":
-        def has_archive() -> str | None:
-            if glob.glob(os.path.join(policy.archive_dir, f"{u}-*.tar.gz")):
+        def archived() -> str | None:
+            if has_archive(policy, u, action.since):
                 return None
             return f"no archive of {u}'s home in {policy.archive_dir}; refusing to delete"
-        add(Step(f"check {u}'s home was archived", check=has_archive))
+        add(Step(f"check {u}'s home was archived", check=archived))
         add(Step(f"delete {u} and their home folder", ["userdel", "--remove", u]))
     else:
         raise ValueError(action.kind)

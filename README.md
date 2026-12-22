@@ -100,7 +100,7 @@ Account changes are hard to undo, so the tool refuses rather than guesses:
 | More people than `max_missing` have vanished from the staff list | The plan is blocked. A cut-off export would otherwise disable half the company. `--accept-missing` overrides |
 | A change grants a privileged group (`sudo`, `Domain Admins`) | Nothing is applied without `--approve-privileged` |
 | Someone has a privileged group the policy doesn't give their role | Reported for a person to check, not silently removed |
-| An account is past the retention period | Deleted only with `--allow-delete`, and on Linux only if its home folder archive exists |
+| An account is past the retention period | Deleted only with `--allow-delete`, and on Linux only if there is an archive of that exact home folder made since the account was disabled |
 | `apply` without `--yes` | Shows the exact commands and stops |
 
 Passwords never appear in a plan, report, script or log. On Linux, temporary passwords go to a CSV readable
@@ -118,7 +118,7 @@ through a shell, so a name can't inject a command:
 | Mover | `gpasswd --add`, `gpasswd --delete`, `usermod --comment` |
 | Leaver | `usermod --lock`, `chage --expiredate`, `usermod --shell /usr/sbin/nologin`, `loginctl terminate-user`, `gpasswd --delete`, `tar` the home folder (mode 600) |
 | Returning | `usermod --unlock`, `chage --expiredate -1`, new temporary password |
-| Delete | check the archive exists, then `userdel --remove` |
+| Delete | check their own archive exists and dates from this departure, then `userdel --remove` |
 
 In AD the same changes use `New-ADUser`, `Add-ADGroupMember`, `Remove-ADGroupMember`, `Disable-ADAccount`,
 `Set-ADAccountExpiration`, a random password reset, a description saying why, `Move-ADObject` to a leavers
@@ -141,7 +141,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-61 tests cover the staff list checks (including hostile names and Excel encodings), every planning case,
+65 tests cover the staff list checks (including hostile names and Excel encodings), every planning case,
 the commands for each change, the audit log, PowerShell quoting, and the reports.
 
 GitHub Actions also does it for real on every push:

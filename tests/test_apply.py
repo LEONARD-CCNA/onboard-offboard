@@ -219,3 +219,19 @@ def test_cli_reports_roster_problems(tmp_path, capsys):
 def test_apply_refuses_without_root(capsys):
     assert cli.main(["apply", str(EXAMPLES / "staff.csv"), "--policy", str(EXAMPLES / "policy.toml")]) == 1
     assert "root" in capsys.readouterr().err
+
+
+def test_delete_isnt_fooled_by_someone_elses_or_an_old_archive(tmp_path):
+    policy = parse_policy({"leavers": {"archive_dir": str(tmp_path)}})
+    check = steps_for(Action("delete", "jane", since=date(2026, 9, 1)), policy, TODAY).steps[0].check
+    (tmp_path / "jane-doe-20260905.tar.gz").write_bytes(b"x")  # jane-doe's home, not jane's
+    assert "refusing to delete" in check()
+    (tmp_path / "jane-20250301.tar.gz").write_bytes(b"x")      # from the first time she left
+    assert "refusing to delete" in check()
+    (tmp_path / "jane-20260901.tar.gz").write_bytes(b"x")
+    assert check() is None
+
+
+def test_delete_without_an_archive_folder_is_refused(tmp_path):
+    policy = parse_policy({"leavers": {"archive_dir": str(tmp_path / "missing")}})
+    assert "refusing to delete" in steps_for(Action("delete", "jane"), policy, TODAY).steps[0].check()

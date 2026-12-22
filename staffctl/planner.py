@@ -40,6 +40,7 @@ class Action:
     reason: str = ""
     privileged: list[str] = field(default_factory=list)
     employee: Employee | None = None
+    since: date | None = None  # for a deletion, the day the account was disabled
 
     @property
     def label(self) -> str:
@@ -125,6 +126,7 @@ def make_plan(roster: list[Employee], policy: Policy, directory: Directory, toda
             actions.append(Action(
                 "delete", account.username, account.employee_id, account.display_name,
                 reason=f"disabled {days} days ago (policy keeps leavers {policy.delete_after_days} days)", employee=emp,
+                since=account.disabled_on,
             ))
         elif policy.delete_after_days:
             plan.notes.append(
@@ -203,6 +205,16 @@ def make_plan(roster: list[Employee], policy: Policy, directory: Directory, toda
                 f"{account.username} is in {', '.join(sorted(extra_priv))}, which the policy doesn't give "
                 f"their role ({emp.title}). Left alone; check who granted it."
             )
+
+    # Someone who's leaving may still be down as other people's manager, and their approvals would go nowhere.
+    leaving = {a.employee_id.upper(): a for a in actions if a.kind == "disable" and a.employee_id}
+    for emp_id, action in sorted(leaving.items()):
+        team = sorted(e.display_name for e in roster
+                      if (e.manager_id or "").upper() == emp_id and e.status(today) == "active")
+        if team:
+            shown = ", ".join(team[:5]) + (f" and {len(team) - 5} more" if len(team) > 5 else "")
+            plan.warnings.append(f"{action.display_name} ({action.employee_id}) is leaving but is still the manager of "
+                                 f"{shown}. Ask HR who takes over.")
 
     # Accounts this tool manages whose person isn't in the staff list at all.
     missing = [a for a in directory.accounts.values()
